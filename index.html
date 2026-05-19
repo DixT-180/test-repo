@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dikshyant Thapa - Portfolio</title>
+    <style>
+        /* Basic reset and font */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000; /* Black background */
+            color: #0F0; /* Green text */
+            font-family: 'Courier New', Courier, monospace; /* Monospace font for legacy feel */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to top */
+            min-height: 100vh;
+            overflow-y: auto; /* Enable scrolling for content */
+            padding: 20px; /* Padding around the terminal */
+            box-sizing: border-box;
+            line-height: 1.4;
+        }
+
+        /* Terminal container */
+        .terminal {
+            width: 90%; /* Responsive width */
+            max-width: 800px; /* Max width for desktop */
+            background-color: #000; /* Black background for terminal */
+            border: 2px solid #0F0; /* Green border */
+            border-radius: 8px; /* Rounded corners */
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.5); /* Green glow effect */
+            box-sizing: border-box;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Prompt line styling */
+        .prompt-line {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .prompt-prefix {
+            color: #0F0; /* Green */
+            margin-right: 8px;
+        }
+
+        .input-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1em;
+            background-color: #0F0;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { background-color: transparent; }
+            50% { background-color: #0F0; }
+        }
+
+        /* Output text styling */
+        .output-text {
+            white-space: pre-wrap; /* Preserve whitespace and wrap text */
+            margin-bottom: 10px;
+        }
+
+        /* Placeholder style */
+        .placeholder {
+            color: #050; /* Darker green for placeholder */
+        }
+
+        /* Links */
+        a {
+            color: #0F0; /* Green links */
+            text-decoration: none;
+            border-bottom: 1px dashed #0F0; /* Dashed underline for legacy feel */
+        }
+
+        a:hover {
+            color: #0FF; /* Lighter green on hover */
+            border-bottom: 1px solid #0FF;
+        }
+
+        /* Section headings */
+        h2 {
+            color: #0FF; /* Cyan for headings */
+            margin-top: 20px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Command suggestions */
+        .commands {
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px dashed #050;
+        }
+
+        .commands span {
+            display: inline-block;
+            background-color: #030;
+            padding: 5px 10px;
+            margin: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .commands span:hover {
+            background-color: #050;
+            color: #0FF;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .terminal {
+                width: 95%;
+                padding: 15px;
+            }
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal" id="terminal">
+        <div class="output-text" id="output"></div>
+        <div class="prompt-line">
+            <span class="prompt-prefix">user@dikshyant-portfolio:~ $</span>
+            <span id="input-line"></span><span class="input-cursor" id="cursor"></span>
+        </div>
+        <div class="commands" id="command-suggestions">
+            <span>help</span>
+            <span>about</span>
+            <span>experience</span>
+            <span>projects</span>
+            <span>skills</span>
+            <span>contact</span>
+        </div>
+    </div>
+
+    <script>
+        const outputElement = document.getElementById('output');
+        const inputLineElement = document.getElementById('input-line');
+        const cursorElement = document.getElementById('cursor');
+        const terminalElement = document.getElementById('terminal');
+        const commandSuggestionsElement = document.getElementById('command-suggestions');
+
+        const name = "Dikshyant Thapa";
+        const email = "dikshyant180@gmail.com";
+        const phone = "977-9860478941";
+        const github = "GitHub link"; // Replace with actual GitHub URL
+        const linkedin = "LinkedIn"; // Replace with actual LinkedIn URL
+
+        const PLACEHOLDER_TEXT = "Type 'help' or a command..."; // New placeholder text
+
+        const content = {
+            welcome: `Welcome to ${name}'s portfolio.
+Type 'help' to see available commands.`,
+            help: `Available commands:
+  about      - Learn more about me.
+  experience - View my work experience.
+  projects   - See my project highlights.
+  skills     - List my technical skills.
+  contact    - Get in touch with me.
+  clear      - Clear the terminal.`,
+            about: `<h2>About Me</h2>
+Computer Engineer with a solid foundation in Data Engineering and its platforms. Skilled in Python, Linux, Bash SQL with experience in building ETL pipelines. Passionate about solving real world problem, building & optimizing infrastructures for scalable modern applications.
+
+EDUCATION:
+Institute of Engineering, TU
+B.E Computer Engineering
+GPA: 3.3/4.0
+Kathmandu, Nepal (Sept, 2024)`,
+            experience: `<h2>Work Experience</h2>
+BigData Intern | eXtensoData | F1 Soft Pvt. Ltd (March 2025 - June 2025)
+  - Apache Iceberg Implementation on Hadoop File system using Apache Spark & Apache Hive Metastore:
+    - Containerized Apache Iceberg with HDFS, Hive Metastore and Spark, integrating Spark with Hadoop YARN using custom/base Docker images for distributed processing.
+    - Tuning and optimizing Iceberg tables using compaction, partitioning.
+    - Achieving cross cluster/HDFS replication for Iceberg tables.
+    - Integrated Apache Ranger with Apache Hive for fine-grained access control and audit logging on Iceberg-managed tables.
+  - Serverless Tasks & Auto-Ingest: Trigger-based Airflow DAG
+    - Developed automated ingestion pipelines using Airflow and Spark Structured Streaming, incorporating Minio bucket put-event triggers and a Flask API endpoint to initiate DAG runs for server-less ETL into iceberg tables using Titanic Dataset.
+  - Loading the data from HDFS to MySQL database.
+  - Feature Comparison Matrix for Apache Iceberg, Hive, Delta & Hudi Table formats
+    - Benchmarking including query performance for Iceberg, Delta Lake, Hudi and Hive tables using Parquet file format for a dataset (7 million rows, 27 columns).
+    - Tuned executor driver memory, and number of cores in nodemanager for optimal performance for running spark on Hadoop yarn efficiently.`,
+            projects: `<h2>Project Highlights</h2>
+Student Performance Prediction | ETL principle, Docker, AWS ECS
+  - Analyzed the impact of demographic and educational factors on student performance using ML.
+  - Conducted exploratory data analysis (EDA) with seaborn and matplotlib to derive key insights from student test scores.
+  - Evaluated Linear Regression, Decision Trees, Random Forest, XGBoost and fine-tuned hyperparameters using Randomized SearchCV.
+  - Deployed the best-performing model using Docker and AWS ECS, achieving 88.03% accuracy with Linear Regression.
+
+Next-Word Prediction & Sentiment Analysis | Scikit-learn, Pandas, Matplotlib, Keras
+  - Developed an LSTM-based Next-Word Prediction model, optimizing sequence-based text prediction.
+  - Preprocessed text data using tokenization, padding, and one-hot encoding.
+  - Trained on diverse datasets, evaluating performance with accuracy and loss metrics, achieving 69% accuracy.
+  - Integrated sentiment analysis using Logistic Regression, Naive Bayes, and SVM, optimizing model selection through cross-validation.
+  - Designed a Flask-based web interface for real-time predictions and sentiment classification.
+
+Miscellaneous:
+  - Loan approval prediction using Random Forest Scikit-learn, Pandas, Matplotlib
+  - Home grocery management | MySQL, Django
+  - AI-powered Medical chatbot using LLM and RAG technique. | Python`,
+            skills: `<h2>Skills & Interests</h2>
+Skills: Python, Linux, SQL, Bash, Big Data Technologies/Platform, Object Oriented Programming, Django
+
+Interests: Data Engineering, Infrastructure/Platform engineering/DevOps, Machine Learning`,
+            contact: `<h2>Contact Me</h2>
+Email: <a href="mailto:${email}">${email}</a>
+Phone: ${phone}
+GitHub: <a href="https://github.com/your-github-link" target="_blank">${github}</a>
+LinkedIn: <a href="https://linkedin.com/in/your-linkedin-link" target="_blank">${linkedin}</a>`
+        };
+
+        let currentCommand = '';
+        let typingIndex = 0;
+        let typingText = '';
+        let isTyping = false;
+        let currentOutputDiv = null; // To hold the div being typed into
+        let hasTypedAnything = false; // Flag to track if user has typed
+
+        function updateInputLine() {
+            if (currentCommand === '' && !hasTypedAnything) {
+                inputLineElement.textContent = PLACEHOLDER_TEXT;
+                inputLineElement.classList.add('placeholder');
+            } else {
+                inputLineElement.textContent = currentCommand;
+                inputLineElement.classList.remove('placeholder');
+            }
+        }
+
+        function typeWriter(text, callback) {
+            isTyping = true;
+            typingText = text;
+            typingIndex = 0;
+
+            currentOutputDiv = document.createElement('div');
+            currentOutputDiv.classList.add('output-text');
+            outputElement.appendChild(currentOutputDiv);
+            terminalElement.scrollTop = terminalElement.scrollHeight;
+
+            cursorElement.style.display = 'inline-block';
+
+            function type() {
+                if (typingIndex < typingText.length) {
+                    currentOutputDiv.innerHTML += typingText.charAt(typingIndex);
+                    typingIndex++;
+                    setTimeout(type, 30);
+                } else {
+                    isTyping = false;
+                    cursorElement.style.display = 'inline-block';
+                    updateInputLine(); // Update input line after typing is done
+                    if (callback) callback();
+                }
+            }
+            type();
+        }
+
+        function executeCommand(command) {
+            const commandLineDiv = document.createElement('div');
+            commandLineDiv.classList.add('output-text');
+            commandLineDiv.innerHTML = `<span class="prompt-prefix">user@dikshyant-portfolio:~ $</span> ${command}`;
+            outputElement.appendChild(commandLineDiv);
+            terminalElement.scrollTop = terminalElement.scrollHeight;
+
+            inputLineElement.textContent = '';
+            currentCommand = '';
+            hasTypedAnything = false; // Reset flag after command execution
+
+            let response = '';
+            switch (command.toLowerCase().trim()) {
+                case 'help':
+                    response = content.help;
+                    break;
+                case 'about':
+                    response = content.about;
+                    break;
+                case 'experience':
+                    response = content.experience;
+                    break;
+                case 'projects':
+                    response = content.projects;
+                    break;
+                case 'skills':
+                    response = content.skills;
+                    break;
+                case 'contact':
+                    response = content.contact;
+                    break;
+                case 'clear':
+                    outputElement.innerHTML = '';
+                    cursorElement.style.display = 'inline-block';
+                    updateInputLine(); // Show placeholder after clear
+                    return;
+                default:
+                    response = `Command not found: '${command}'. Type 'help' for a list of commands.`;
+            }
+
+            typeWriter(response, () => {
+                terminalElement.scrollTop = terminalElement.scrollHeight;
+            });
+        }
+
+        // Initial welcome message typing effect
+        window.onload = () => {
+            typeWriter(content.welcome, () => {
+                cursorElement.style.display = 'inline-block';
+                updateInputLine(); // Show placeholder after welcome message
+            });
+        };
+
+        // Keyboard input handling
+        document.addEventListener('keydown', (e) => {
+            if (isTyping) return;
+
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                executeCommand(currentCommand);
+            } else if (e.key === 'Backspace') {
+                e.preventDefault();
+                currentCommand = currentCommand.slice(0, -1);
+                hasTypedAnything = currentCommand !== ''; // Update flag
+                updateInputLine();
+            } else if (e.key.length === 1 && e.key.match(/[a-zA-Z0-9\s\-\_]/)) {
+                currentCommand += e.key;
+                hasTypedAnything = true; // User has typed something
+                updateInputLine();
+            }
+        });
+
+        // Clickable command suggestions
+        commandSuggestionsElement.addEventListener('click', (e) => {
+            if (e.target.tagName === 'SPAN' && !isTyping) {
+                const command = e.target.textContent;
+                executeCommand(command);
+            }
+        });
+
+        // Initial placeholder display if no welcome message
+        // This is handled by updateInputLine() in the welcome message callback now.
+    </script>
+</body>
+</html>
